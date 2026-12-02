@@ -39,7 +39,7 @@ extern scheme_type_e scheme;
 zxerr_t addr_getNumItems(uint8_t *num_items);
 
 /// Gets an specific item from the address view (including paging)
-zxerr_t addr_getItem(int8_t displayIdx,
+zxerr_t addr_getItem(uint8_t displayIdx,
                      char *outKey,
                      uint16_t outKeyLen,
                      char *outValue,

@@ -150,7 +150,7 @@ zxerr_t tx_getNumItems(uint8_t *num_items) {
 }
 
 // NOLINTNEXTLINE(readability-non-const-parameter): it can't be const, clang-tidy bug
-zxerr_t tx_getItem(int8_t displayIdx,
+zxerr_t tx_getItem(uint8_t displayIdx,
                    char *outKey,
                    uint16_t outKeyLen,
                    char *outVal,
@@ -162,7 +162,7 @@ zxerr_t tx_getItem(int8_t displayIdx,
 
     CHECK_ZXERR(tx_getNumItems(&numItems))
 
-    if (displayIdx < 0 || displayIdx >= numItems) {
+    if (displayIdx >= numItems) {
         return zxerr_no_data;
     }
 
@@ -193,7 +193,7 @@ zxerr_t tx_raw_getNumItems(uint8_t *num_items) {
     return zxerr_ok;
 }
 
-zxerr_t tx_raw_getItem(int8_t displayIdx,
+zxerr_t tx_raw_getItem(uint8_t displayIdx,
                        char *outKey,
                        uint16_t outKeyLen,
                        char *outVal,
@@ -205,7 +205,7 @@ zxerr_t tx_raw_getItem(int8_t displayIdx,
 
     uint8_t numItems = 0;
     CHECK_ZXERR(tx_raw_getNumItems(&numItems))
-    if (displayIdx < 0 || displayIdx >= numItems) {
+    if (displayIdx >= numItems) {
         return zxerr_no_data;
     }
 
