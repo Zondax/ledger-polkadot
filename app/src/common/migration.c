@@ -32,7 +32,7 @@ zxerr_t migrationGetNumItems(uint8_t *numItems) {
     *numItems = 1;
     return zxerr_ok;
 }
-zxerr_t migrationGetItem(int8_t displayIdx,
+zxerr_t migrationGetItem(uint8_t displayIdx,
                          char *outKey,
                          uint16_t outKeyLen,
                          char *outVal,

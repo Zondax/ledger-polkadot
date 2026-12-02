@@ -150,7 +150,7 @@ zxerr_t tx_getNumItems(uint8_t *num_items) {
 }
 
 // NOLINTNEXTLINE(readability-non-const-parameter): it can't be const, clang-tidy bug
-zxerr_t tx_getItem(int8_t displayIdx,
+zxerr_t tx_getItem(uint8_t displayIdx,
                    char *outKey,
                    uint16_t outKeyLen,
                    char *outVal,
@@ -162,15 +162,11 @@ zxerr_t tx_getItem(int8_t displayIdx,
 
     CHECK_ZXERR(tx_getNumItems(&numItems))
 
-    // The view passes a uint8_t item index through this int8_t parameter, so
-    // items 128 and up arrive negative. Read it back as unsigned: rejecting
-    // them ended the Nano review at item 127, and the rest was signed unseen.
-    const uint8_t itemIdx = (uint8_t)displayIdx;
-    if (itemIdx >= numItems) {
+    if (displayIdx >= numItems) {
         return zxerr_no_data;
     }
 
-    ui_field_t uiFields = {.displayIdx = itemIdx,
+    ui_field_t uiFields = {.displayIdx = displayIdx,
                            .outKey = outKey,
                            .outKeyLen = outKeyLen,
                            .outVal = outVal,
@@ -197,7 +193,7 @@ zxerr_t tx_raw_getNumItems(uint8_t *num_items) {
     return zxerr_ok;
 }
 
-zxerr_t tx_raw_getItem(int8_t displayIdx,
+zxerr_t tx_raw_getItem(uint8_t displayIdx,
                        char *outKey,
                        uint16_t outKeyLen,
                        char *outVal,
@@ -209,7 +205,7 @@ zxerr_t tx_raw_getItem(int8_t displayIdx,
 
     uint8_t numItems = 0;
     CHECK_ZXERR(tx_raw_getNumItems(&numItems))
-    if (displayIdx < 0 || displayIdx >= numItems) {
+    if (displayIdx >= numItems) {
         return zxerr_no_data;
     }
 

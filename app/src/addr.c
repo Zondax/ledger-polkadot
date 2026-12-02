@@ -33,7 +33,7 @@ zxerr_t addr_getNumItems(uint8_t *num_items) {
     return zxerr_ok;
 }
 
-zxerr_t addr_getItem(int8_t displayIdx,
+zxerr_t addr_getItem(uint8_t displayIdx,
                      char *outKey,
                      uint16_t outKeyLen,
                      char *outVal,

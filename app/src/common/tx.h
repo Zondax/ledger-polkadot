@@ -51,7 +51,7 @@ const char *tx_raw_parse();
 zxerr_t tx_getNumItems(uint8_t *num_items);
 
 /// Gets an specific item from the transaction (including paging)
-zxerr_t tx_getItem(int8_t displayIdx,
+zxerr_t tx_getItem(uint8_t displayIdx,
                    char *outKey,
                    uint16_t outKeyLen,
                    char *outVal,
@@ -61,7 +61,7 @@ zxerr_t tx_getItem(int8_t displayIdx,
 
 zxerr_t tx_raw_getNumItems(uint8_t *num_items);
 
-zxerr_t tx_raw_getItem(int8_t displayIdx,
+zxerr_t tx_raw_getItem(uint8_t displayIdx,
                        char *outKey,
                        uint16_t outKeyLen,
                        char *outVal,
